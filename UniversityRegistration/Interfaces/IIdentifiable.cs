@@ -4,7 +4,9 @@ using System.Text;
 
 namespace UniversityRegistration.Interfaces
 {
-    internal interface IIdentifiable
+    // Defines a common contract for object's Id
+    public interface IIdentifiable
     {
+        int Id { get; }
     }
 }

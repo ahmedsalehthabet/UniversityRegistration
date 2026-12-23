@@ -3,35 +3,64 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
 using System.Text.RegularExpressions;
+using UniversityRegistration.Interfaces;
+using UniversityRegistration.Utilities;
 
 namespace UniversityRegistration.Models.People
 {
-    public abstract class Person
+    public abstract class Person : IIdentifiable
     {
+        // Private Fields
+        private int _id;
+        private string _name;
+        private string _email;
+
         //Properties
         //Private setters to restrict external modification
-        public int Id { get; private set; }
-        public string Name { get; private set; }
-        public string Email { get; private set; }
+        public int Id
+        {
+            get { return _id; }
+            private set
+            {
+                InputValidator.ValidatePositiveNumber(value, nameof(Id));
+                _id = value;
+            }
+        }
+        public string Name
+        {
+            get { return _name; }
+            private set
+            {
+                InputValidator.ValidateRequiredString(value, nameof(Name));
+                _name = value;
+            }
+        }
+        public string Email
+        {
+            get { return _email; }
+            private set
+            {
+                if (!IsValidEmail(value))
+                    throw new ArgumentException("Invalid email format.");
+
+                _email = value;
+            }
+        }
 
         // Parameterized Constructor with Default Values
-        public Person(int Id = 0, string Name = "Unknown",
-            string Email = "Invalid")
+        // Protected so we don't want to make an onject
+        // It can be called but not for initializing an object
+        protected Person(int id, string name, string email)
         {
-            if (string.IsNullOrWhiteSpace(Name))
-                throw new ArgumentException("Name cannot be empty.");
-
-            if (!IsValidEmail(Email))
-                throw new ArgumentException("Invalid email format.");
-
-            this.Id = Id;
-            this.Name = Name;
-            this.Email = Email;
+            Id = id;
+            Name = name;
+            Email = email;
         }
 
         //Validate email format using a regular expression
         //Static as the class is abstracted and make an object from it
-        public static bool IsValidEmail(string Email)
+        //Privet because I won't use it outside the class
+        private static bool IsValidEmail(string Email)
         {
             if (string.IsNullOrWhiteSpace(Email))
                 return false;
@@ -45,10 +74,13 @@ namespace UniversityRegistration.Models.People
             return Regex.IsMatch(Email, pattern);
         }
 
+        // Abstract Method
+        public abstract string GetRole();
+
         //An override of the ToString Function To Print Personal Info
-        public virtual string ToString()
+        public override string ToString()
         {
-            return $"{Name} Info:\n___________\nID: {Id}\nEmail: {Email}";
+            return $"{GetRole()} Info:\nID: {Id}\nName: {Name}\nEmail: {Email}";
         }
 
     }
