@@ -7,7 +7,7 @@ namespace UniversityRegistration.Models.People
 {
     public abstract class Student : Person
     {
-        public int UniversityId { get; private set; }
+        //public int UniversityId { get; private set; }
         // Properties
         public Course[] CompletedCourses { get; private set; }
         public Section[] CurrentSections { get; private set; }
