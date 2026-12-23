@@ -7,6 +7,9 @@ namespace UniversityRegistration.Interfaces
     // Defines a common contract for object's Id
     public interface IIdentifiable
     {
-        int Id { get; }
+        public int Id { get;  }
+
+
+
     }
 }
