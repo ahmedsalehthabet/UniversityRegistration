@@ -4,7 +4,11 @@ using System.Text;
 
 namespace UniversityRegistration.Interfaces
 {
-    internal interface IPrerequisiteValidator
+    public interface IPrerequisiteValidator
     {
+
+        bool HasCompletedPrerequisites();
+
+
     }
 }

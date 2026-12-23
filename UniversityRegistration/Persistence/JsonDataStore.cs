@@ -4,7 +4,7 @@ using System.Text;
 
 namespace UniversityRegistration.Persistence
 {
-    internal class JsonDataStore
+    public class JsonDataStore
     {
     }
 }
