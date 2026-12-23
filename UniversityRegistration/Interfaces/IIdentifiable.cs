@@ -4,7 +4,11 @@ using System.Text;
 
 namespace UniversityRegistration.Interfaces
 {
-    internal interface IIdentifiable
+    public interface IIdentifiable
     {
+        public int Id { get;  }
+
+
+
     }
 }
