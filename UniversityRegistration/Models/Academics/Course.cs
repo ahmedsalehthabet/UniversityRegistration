@@ -4,7 +4,7 @@ using System.Text;
 
 namespace UniversityRegistration.Models.Academics
 {
-    internal class Course
+    public class Course
     {
     }
 }

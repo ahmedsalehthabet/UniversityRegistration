@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Xml.Linq;
 
 namespace UniversityRegistration.Models.People
 {
@@ -16,8 +15,8 @@ namespace UniversityRegistration.Models.People
         public string Email { get; private set; }
 
         // Parameterized Constructor with Default Values
-        public Person(int Id=0, string Name= "Unknown", 
-            string Email= "Invalid")
+        public Person(int Id = 0, string Name = "Unknown",
+            string Email = "Invalid")
         {
             if (string.IsNullOrWhiteSpace(Name))
                 throw new ArgumentException("Name cannot be empty.");
@@ -45,5 +44,12 @@ namespace UniversityRegistration.Models.People
 
             return Regex.IsMatch(Email, pattern);
         }
+
+        //An override of the ToString Function To Print Personal Info
+        public virtual string ToString()
+        {
+            return $"{Name} Info:\n___________\nID: {Id}\nEmail: {Email}";
+        }
+
     }
 }
