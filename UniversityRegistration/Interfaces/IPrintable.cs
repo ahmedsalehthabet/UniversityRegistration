@@ -4,11 +4,10 @@ using System.Text;
 
 namespace UniversityRegistration.Interfaces
 {
-    public interface IPrerequisiteValidator
+    public interface IPrintable
     {
 
-        bool HasCompletedPrerequisites();
-
+        string GetPrintableText();
 
     }
 }

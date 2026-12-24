@@ -4,7 +4,11 @@ using System.Text;
 
 namespace UniversityRegistration.Exceptions
 {
-    internal class RegistrationException
+    public class RegistrationException : Exception
     {
+        public RegistrationException(string message)
+            : base(message)
+        {
+        }
     }
 }

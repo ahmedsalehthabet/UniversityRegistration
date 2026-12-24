@@ -4,7 +4,7 @@ using System.Text;
 
 namespace UniversityRegistration.Grading
 {
-    internal class Grade
+    public class Grade
     {
     }
 }
