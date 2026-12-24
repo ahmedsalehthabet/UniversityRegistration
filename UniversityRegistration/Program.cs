@@ -1,10 +1,14 @@
-﻿namespace UniversityRegistration
+﻿using UniversityRegistration.Grading;
+
+namespace UniversityRegistration
 {
     internal class Program
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            Grade grade = new Grade();
+            grade.GradeLetter = 'C';
+            Console.WriteLine(grade.GetPoints());
         }
     }
 }
