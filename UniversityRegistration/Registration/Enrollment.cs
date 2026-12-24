@@ -1,10 +1,78 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
+using UniversityRegistration.Grading;
+using UniversityRegistration.Interfaces;
+using UniversityRegistration.Models.Academics;
+using UniversityRegistration.Models.People;
 
 namespace UniversityRegistration.Registration
 {
-    internal class Enrollment
+    public class Enrollment : IIdentifiable
     {
+        private static int _nextId = 1; // ستاتيك وبرفيت بيزد ب 1 مع كل تسجيل جديد
+
+        public int Id { get; }
+
+        public Student Student { get; }
+        public Section Section { get; }
+
+
+        public DateTime EnrolledOn { get; } //وقت اللي سجل فيه 
+
+        public Grade? Grade { get; private set; }// محدش من بره يقدر يعدل علي الدرجه
+       
+
+        // دي علشان مديول 3 يستخدمها 
+        public bool HasGrade
+        {
+            get
+            {
+                return Grade != null;
+            }
+        } 
+
+
+
+        public Enrollment(Student student, Section section)
+        {
+            // هيرمي اكسبشن لو اتبعت لك طالب فاضي او سكشن فاضي
+
+            if (student == null)
+                throw new ArgumentNullException(nameof(student));
+
+            if (section == null)
+                throw new ArgumentNullException(nameof(section));
+
+            Student = student;
+            Section = section;
+
+
+
+            Id = _nextId++;
+            EnrolledOn = DateTime.Now;
+        }
+
+
+
+        public void AssignGrade(Grade grade) 
+        {
+            Grade = grade ?? throw new ArgumentNullException(nameof(grade));
+        }
+
+
+
+        public string GetPrintableText() // جايه من الانترفيس
+        {
+            string gradeText = "In Progress";
+
+            if (Grade != null)
+            {
+                gradeText = Grade.ToString();
+            }
+
+            return $"Enrollment #{Id} | {Student.Name} | {Section} | Grade: {gradeText}";
+        }
+
+
+        public override string ToString() => GetPrintableText();
     }
 }
