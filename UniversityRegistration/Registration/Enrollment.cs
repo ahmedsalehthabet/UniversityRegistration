@@ -3,6 +3,7 @@ using UniversityRegistration.Grading;
 using UniversityRegistration.Interfaces;
 using UniversityRegistration.Models.Academics;
 using UniversityRegistration.Models.People;
+using UniversityRegistration.Utilities;
 
 namespace UniversityRegistration.Registration
 {
@@ -35,12 +36,13 @@ namespace UniversityRegistration.Registration
         public Enrollment(Student student, Section section)
         {
             // هيرمي اكسبشن لو اتبعت لك طالب فاضي او سكشن فاضي
+            InputValidator.ValidateObject(student, nameof(student));
+            InputValidator.ValidateObject(section, nameof(section));
+            //if (student == null)
+            //    throw new ArgumentNullException(nameof(student));
 
-            if (student == null)
-                throw new ArgumentNullException(nameof(student));
-
-            if (section == null)
-                throw new ArgumentNullException(nameof(section));
+            //if (section == null)
+            //    throw new ArgumentNullException(nameof(section));
 
             Student = student;
             Section = section;
@@ -55,7 +57,8 @@ namespace UniversityRegistration.Registration
 
         public void AssignGrade(Grade grade) 
         {
-            Grade = grade ?? throw new ArgumentNullException(nameof(grade));
+            InputValidator.ValidateObject(grade, nameof(grade));
+            Grade = grade;
         }
 
 
