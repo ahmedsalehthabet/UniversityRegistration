@@ -27,8 +27,6 @@ namespace UniversityRegistration.Registration
 
 
 
-
-
         #region Methods used in register or drop
 
 
@@ -43,8 +41,6 @@ namespace UniversityRegistration.Registration
             }
             return count;
         }
-
-
 
 
 
@@ -188,12 +184,6 @@ namespace UniversityRegistration.Registration
             PromoteFirstWaiting(section);
         }
         #endregion
-
-
-
-
-
-
 
 
 

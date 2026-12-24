@@ -48,12 +48,18 @@ namespace UniversityRegistration.Models.People
 
             }
 
-            //هعمل اراي تاني اكبر ب 1 علشان اضيف الماده اللي هو خلصها دي 
             Course[] bigger = new Course[CompletedCourses.Length + 1];
-            for (int i = 0; i < CompletedCourses.Length; i++)
-                bigger[i] = CompletedCourses[i];
-            bigger[bigger.Length - 1] = course;// هخلي البروبرتي تشاور ع الاري الجديده
+
+            Array.Copy(CompletedCourses, bigger, CompletedCourses.Length);
+            bigger[bigger.Length - 1] = course;
             CompletedCourses = bigger;
+
+            //هعمل اراي تاني اكبر ب 1 علشان اضيف الماده اللي هو خلصها دي 
+            //Course[] bigger = new Course[CompletedCourses.Length + 1];
+            //for (int i = 0; i < CompletedCourses.Length; i++)
+            //    bigger[i] = CompletedCourses[i];
+            //bigger[bigger.Length - 1] = course;// هخلي البروبرتي تشاور ع الاري الجديده
+            //CompletedCourses = bigger;
         }
 
     }
