@@ -1,0 +1,18 @@
+[
+  {
+    "MaximumCreditHours": 18,
+    "CompletedCourses": [],
+    "CompletedCoursesCount": 0,
+    "Id": 1,
+    "Name": "Ali Hassan",
+    "Email": "ali@gmail.com"
+  },
+  {
+    "MaximumCreditHours": 18,
+    "CompletedCourses": [],
+    "CompletedCoursesCount": 0,
+    "Id": 3,
+    "Name": "Sara Ali",
+    "Email": "sara@gmail.com"
+  }
+]

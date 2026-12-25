@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using UniversityRegistration.Models.Academics;
+using UniversityRegistration.Utilities;
 
 namespace UniversityRegistration.Models.People
 {
@@ -10,12 +11,10 @@ namespace UniversityRegistration.Models.People
         //public int UniversityId { get; private set; }
         // Properties
         public Course[] CompletedCourses { get; private set; }
-        //public Section[] CurrentSections { get; private set; }
 
         //Computed Properties
         //As the array is not fixed size
         public int CompletedCoursesCount => CompletedCourses.Length;
-       // public int CurrentSectionsCount => CurrentSections.Length;
 
 
         // Parameterized Constructor with Default Values
@@ -33,14 +32,14 @@ namespace UniversityRegistration.Models.People
         public abstract int MaximumCreditHours { get; }
 
 
-
+        //---------------// Services Part //---------------//
 
 
 
         //بشوف الكورسات اللي هو مخلصها
         public void AddCompletedCourse(Course course)
         {
-            if (course is null) throw new ArgumentNullException(nameof(course));
+            InputValidator.ValidateObject(course, nameof(course));
 
             foreach (Course c in CompletedCourses)
             {
@@ -61,6 +60,7 @@ namespace UniversityRegistration.Models.People
             //bigger[bigger.Length - 1] = course;// هخلي البروبرتي تشاور ع الاري الجديده
             //CompletedCourses = bigger;
         }
+
 
     }
 }

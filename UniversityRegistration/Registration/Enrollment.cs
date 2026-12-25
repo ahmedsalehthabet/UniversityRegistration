@@ -9,16 +9,12 @@ namespace UniversityRegistration.Registration
 {
     public class Enrollment : IIdentifiable
     {
-        private static int _nextId = 1; // ستاتيك وبرفيت بيزد ب 1 مع كل تسجيل جديد
-
         public int Id { get; }
-
         public Student Student { get; }
         public Section Section { get; }
 
 
         public DateTime EnrolledOn { get; } //وقت اللي سجل فيه 
-
         public Grade? Grade { get; private set; }// محدش من بره يقدر يعدل علي الدرجه
        
 
@@ -31,29 +27,33 @@ namespace UniversityRegistration.Registration
             }
         } 
 
-
-
+        // for loading data from json
         public Enrollment(Student student, Section section)
         {
             // هيرمي اكسبشن لو اتبعت لك طالب فاضي او سكشن فاضي
             InputValidator.ValidateObject(student, nameof(student));
             InputValidator.ValidateObject(section, nameof(section));
-            //if (student == null)
-            //    throw new ArgumentNullException(nameof(student));
-
-            //if (section == null)
-            //    throw new ArgumentNullException(nameof(section));
 
             Student = student;
             Section = section;
 
 
 
-            Id = _nextId++;
+            Id = IdGenerator.GenerateEnrollmentId();
             EnrolledOn = DateTime.Now;
         }
+        // Another Constractor for initialization
+        public Enrollment(int id, Student student, Section section, DateTime enrolledOn)
+        {
+            InputValidator.ValidatePositiveNumber(id, nameof(id));
+            InputValidator.ValidateObject(student, nameof(student));
+            InputValidator.ValidateObject(section, nameof(section));
 
-
+            Id = id;
+            Student = student;
+            Section = section;
+            EnrolledOn = enrolledOn;
+        }
 
         public void AssignGrade(Grade grade) 
         {
