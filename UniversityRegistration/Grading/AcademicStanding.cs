@@ -7,7 +7,7 @@ namespace UniversityRegistration.Grading
 {
     internal class AcademicStanding
     {
-        public string CheckStanding(double gpa)
+        public string Checkstanding(double gpa)
         {
             if (gpa >= 3.5)
                 return "Dean's List";
