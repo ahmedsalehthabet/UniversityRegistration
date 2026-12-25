@@ -4,15 +4,47 @@
     "CompletedCourses": [],
     "CompletedCoursesCount": 0,
     "Id": 1,
-    "Name": "Ali Hassan",
-    "Email": "ali@gmail.com"
+    "Name": "Ahmed Ali",
+    "Email": "ahmed@gmail.com"
+  },
+  {
+    "MaximumCreditHours": 18,
+    "CompletedCourses": [],
+    "CompletedCoursesCount": 0,
+    "Id": 2,
+    "Name": "Sara Mohamed",
+    "Email": "sara@gmail.com"
   },
   {
     "MaximumCreditHours": 18,
     "CompletedCourses": [],
     "CompletedCoursesCount": 0,
     "Id": 3,
-    "Name": "Sara Ali",
-    "Email": "sara@gmail.com"
+    "Name": "Omar Hassan",
+    "Email": "omar@gmail.com"
+  },
+  {
+    "MaximumCreditHours": 18,
+    "CompletedCourses": [],
+    "CompletedCoursesCount": 0,
+    "Id": 4,
+    "Name": "Nour Ahmed",
+    "Email": "nour@gmail.com"
+  },
+  {
+    "MaximumCreditHours": 18,
+    "CompletedCourses": [],
+    "CompletedCoursesCount": 0,
+    "Id": 5,
+    "Name": "Youssef Adel",
+    "Email": "youssef@gmail.com"
+  },
+  {
+    "MaximumCreditHours": 18,
+    "CompletedCourses": [],
+    "CompletedCoursesCount": 0,
+    "Id": 9,
+    "Name": "Nora",
+    "Email": "nora@gmail.com"
   }
 ]

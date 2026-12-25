@@ -76,7 +76,7 @@ namespace UniversityRegistration.Reports
 
                     double gpa = gpaCalculator.CalculateGPA();
 
-                    if (hasGrade && academicStanding.Checkstanding(gpa) == "Probation")
+                    if (hasGrade && academicStanding.CheckStanding(gpa) == "Probation")
                     {
                         result += "Student: " + enrollment.Student.Name + "\n";
                         result += "GPA: " + gpa + "\n";

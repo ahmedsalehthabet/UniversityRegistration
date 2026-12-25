@@ -2,20 +2,20 @@
   {
     "Id": 1,
     "Code": "CS101",
-    "Name": "Programming",
+    "Name": "Programming Fundamentals",
     "CreditHours": 3,
     "Prerequisites": []
   },
   {
     "Id": 2,
     "Code": "CS102",
-    "Name": "OOP",
-    "CreditHours": 4,
+    "Name": "Object Oriented Programming",
+    "CreditHours": 3,
     "Prerequisites": [
       {
         "Id": 1,
         "Code": "CS101",
-        "Name": "Programming",
+        "Name": "Programming Fundamentals",
         "CreditHours": 3,
         "Prerequisites": []
       }
@@ -26,20 +26,83 @@
     "Code": "CS103",
     "Name": "Data Structures",
     "CreditHours": 3,
-    "Prerequisites": []
+    "Prerequisites": [
+      {
+        "Id": 2,
+        "Code": "CS102",
+        "Name": "Object Oriented Programming",
+        "CreditHours": 3,
+        "Prerequisites": [
+          {
+            "Id": 1,
+            "Code": "CS101",
+            "Name": "Programming Fundamentals",
+            "CreditHours": 3,
+            "Prerequisites": []
+          }
+        ]
+      }
+    ]
   },
   {
     "Id": 4,
     "Code": "CS104",
-    "Name": "Database",
+    "Name": "Database Systems",
     "CreditHours": 3,
-    "Prerequisites": []
+    "Prerequisites": [
+      {
+        "Id": 1,
+        "Code": "CS101",
+        "Name": "Programming Fundamentals",
+        "CreditHours": 3,
+        "Prerequisites": []
+      }
+    ]
   },
   {
     "Id": 5,
-    "Code": "CS104",
-    "Name": "Database",
+    "Code": "CS105",
+    "Name": "Web Development",
     "CreditHours": 3,
-    "Prerequisites": []
+    "Prerequisites": [
+      {
+        "Id": 1,
+        "Code": "CS101",
+        "Name": "Programming Fundamentals",
+        "CreditHours": 3,
+        "Prerequisites": []
+      }
+    ]
+  },
+  {
+    "Id": 6,
+    "Code": "CS106",
+    "Name": "Algorithms",
+    "CreditHours": 3,
+    "Prerequisites": [
+      {
+        "Id": 3,
+        "Code": "CS103",
+        "Name": "Data Structures",
+        "CreditHours": 3,
+        "Prerequisites": [
+          {
+            "Id": 2,
+            "Code": "CS102",
+            "Name": "Object Oriented Programming",
+            "CreditHours": 3,
+            "Prerequisites": [
+              {
+                "Id": 1,
+                "Code": "CS101",
+                "Name": "Programming Fundamentals",
+                "CreditHours": 3,
+                "Prerequisites": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]

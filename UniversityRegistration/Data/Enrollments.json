@@ -3,35 +3,126 @@
     "Id": 1,
     "StudentId": 1,
     "SectionId": 1,
-    "EnrolledOn": "2026-12-25T01:14:28.0180337+02:00",
-    "GradeLetter": null
+    "EnrolledOn": "2026-12-25T20:41:26.1572914+02:00",
+    "GradeLetter": "A"
   },
   {
     "Id": 2,
     "StudentId": 2,
     "SectionId": 1,
-    "EnrolledOn": "2026-12-25T01:47:47.4965049+02:00",
-    "GradeLetter": null
+    "EnrolledOn": "2026-12-25T20:41:26.2421685+02:00",
+    "GradeLetter": "B"
   },
   {
     "Id": 3,
-    "StudentId": 1,
-    "SectionId": 2,
-    "EnrolledOn": "2026-12-25T13:25:31.3474861+02:00",
-    "GradeLetter": null
+    "StudentId": 3,
+    "SectionId": 1,
+    "EnrolledOn": "2026-12-25T20:41:26.2421743+02:00",
+    "GradeLetter": "C"
+  },
+  {
+    "Id": 4,
+    "StudentId": 4,
+    "SectionId": 1,
+    "EnrolledOn": "2026-12-25T20:41:26.2421757+02:00",
+    "GradeLetter": "D"
   },
   {
     "Id": 5,
-    "StudentId": 3,
-    "SectionId": 2,
-    "EnrolledOn": "2026-12-25T13:32:05.9723242+02:00",
-    "GradeLetter": null
+    "StudentId": 5,
+    "SectionId": 1,
+    "EnrolledOn": "2026-12-25T20:41:26.2421773+02:00",
+    "GradeLetter": "B"
   },
   {
     "Id": 6,
+    "StudentId": 1,
+    "SectionId": 2,
+    "EnrolledOn": "2026-12-25T20:41:26.2426521+02:00",
+    "GradeLetter": "A"
+  },
+  {
+    "Id": 7,
+    "StudentId": 2,
+    "SectionId": 2,
+    "EnrolledOn": "2026-12-25T20:41:26.2426582+02:00",
+    "GradeLetter": "A"
+  },
+  {
+    "Id": 8,
     "StudentId": 3,
-    "SectionId": 1,
-    "EnrolledOn": "2026-12-25T15:12:44.2784408+02:00",
+    "SectionId": 2,
+    "EnrolledOn": "2026-12-25T20:41:26.2426608+02:00",
+    "GradeLetter": "B"
+  },
+  {
+    "Id": 9,
+    "StudentId": 4,
+    "SectionId": 2,
+    "EnrolledOn": "2026-12-25T20:41:26.2426632+02:00",
+    "GradeLetter": "C"
+  },
+  {
+    "Id": 10,
+    "StudentId": 1,
+    "SectionId": 3,
+    "EnrolledOn": "2026-12-25T20:41:26.2426664+02:00",
+    "GradeLetter": "B"
+  },
+  {
+    "Id": 11,
+    "StudentId": 2,
+    "SectionId": 3,
+    "EnrolledOn": "2026-12-25T20:41:26.2426692+02:00",
+    "GradeLetter": "A"
+  },
+  {
+    "Id": 12,
+    "StudentId": 3,
+    "SectionId": 3,
+    "EnrolledOn": "2026-12-25T20:41:26.2426716+02:00",
+    "GradeLetter": "C"
+  },
+  {
+    "Id": 13,
+    "StudentId": 4,
+    "SectionId": 3,
+    "EnrolledOn": "2026-12-25T20:41:26.2426745+02:00",
+    "GradeLetter": "D"
+  },
+  {
+    "Id": 14,
+    "StudentId": 1,
+    "SectionId": 4,
+    "EnrolledOn": "2026-12-25T20:41:26.2426777+02:00",
+    "GradeLetter": "A"
+  },
+  {
+    "Id": 15,
+    "StudentId": 2,
+    "SectionId": 4,
+    "EnrolledOn": "2026-12-25T20:41:26.2426807+02:00",
+    "GradeLetter": "B"
+  },
+  {
+    "Id": 16,
+    "StudentId": 3,
+    "SectionId": 4,
+    "EnrolledOn": "2026-12-25T20:41:26.242684+02:00",
+    "GradeLetter": null
+  },
+  {
+    "Id": 17,
+    "StudentId": 4,
+    "SectionId": 4,
+    "EnrolledOn": "2026-12-25T20:41:26.2426876+02:00",
+    "GradeLetter": null
+  },
+  {
+    "Id": 18,
+    "StudentId": 5,
+    "SectionId": 4,
+    "EnrolledOn": "2026-12-25T20:41:26.2426911+02:00",
     "GradeLetter": null
   }
 ]
