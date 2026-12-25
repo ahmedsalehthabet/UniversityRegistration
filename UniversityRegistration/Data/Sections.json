@@ -1,0 +1,52 @@
+[
+  {
+    "Id": 1,
+    "Course": {
+      "Id": 1,
+      "Code": "CS101",
+      "Name": "Programming",
+      "CreditHours": 3,
+      "Prerequisites": []
+    },
+    "Instructor": {
+      "Id": 1,
+      "Name": "Ahmed Ali2",
+      "Email": "ahmed@gmail.com"
+    },
+    "Term": {
+      "Id": 1,
+      "Name": "Fall 2026",
+      "StartDate": "2026-09-01T00:00:00",
+      "EndDate": "2027-01-15T00:00:00"
+    },
+    "Capacity": 30,
+    "Day": 0,
+    "StartHour": "09:00:00",
+    "EndHour": "11:00:00"
+  },
+  {
+    "Id": 2,
+    "Course": {
+      "Id": 1,
+      "Code": "CS101",
+      "Name": "Programming",
+      "CreditHours": 3,
+      "Prerequisites": []
+    },
+    "Instructor": {
+      "Id": 1,
+      "Name": "Ahmed Ali2",
+      "Email": "ahmed@gmail.com"
+    },
+    "Term": {
+      "Id": 1,
+      "Name": "Fall 2026",
+      "StartDate": "2026-09-01T00:00:00",
+      "EndDate": "2027-01-15T00:00:00"
+    },
+    "Capacity": 25,
+    "Day": 1,
+    "StartHour": "11:00:00",
+    "EndHour": "13:00:00"
+  }
+]

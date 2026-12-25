@@ -24,7 +24,6 @@ namespace UniversityRegistration.Models.Academics
                 _id = value;
             }
         }
-
         public string Code
         {
             get { return _code; }
@@ -34,7 +33,6 @@ namespace UniversityRegistration.Models.Academics
                 _code = value;
             }
         }
-
         public string Name
         {
             get { return _name; }
@@ -44,7 +42,6 @@ namespace UniversityRegistration.Models.Academics
                 _name = value;
             }
         }
-
         public int CreditHours
         {
             get { return _creditHours; }
@@ -59,20 +56,23 @@ namespace UniversityRegistration.Models.Academics
         public Course[] Prerequisites { get; private set; }
 
         // Constructor
-        public Course(int id, string code, string name, int creditHours, Course[]? prequests = null)
+        public Course(int id, string code, string name,
+                int creditHours, Course[]? prerequisites = null)
         {
             Id = id;
             Code = code;
             Name = name;
             CreditHours = creditHours;
 
+
             // Sometimes Their are courses that has no Prerequisite Courses so the array could be null
-            if (prequests == null)
+            if (prerequisites == null)
                 Prerequisites = Array.Empty<Course>();
             // Take a Clone (Copy) From the Forwarded array to The Property Array
             // This is a shallow copy if we did not do this 
             // Any change in prequests will change in Prerequisites so we need to use clone()
-            else Prerequisites = (Course[])prequests.Clone();
+            else
+                Prerequisites = (Course[])prerequisites.Clone();
         }
 
         // Overrides ToString

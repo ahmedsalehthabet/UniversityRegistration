@@ -1,0 +1,45 @@
+[
+  {
+    "Id": 1,
+    "Code": "CS101",
+    "Name": "Programming",
+    "CreditHours": 3,
+    "Prerequisites": []
+  },
+  {
+    "Id": 2,
+    "Code": "CS102",
+    "Name": "OOP",
+    "CreditHours": 4,
+    "Prerequisites": [
+      {
+        "Id": 1,
+        "Code": "CS101",
+        "Name": "Programming",
+        "CreditHours": 3,
+        "Prerequisites": []
+      }
+    ]
+  },
+  {
+    "Id": 3,
+    "Code": "CS103",
+    "Name": "Data Structures",
+    "CreditHours": 3,
+    "Prerequisites": []
+  },
+  {
+    "Id": 4,
+    "Code": "CS104",
+    "Name": "Database",
+    "CreditHours": 3,
+    "Prerequisites": []
+  },
+  {
+    "Id": 5,
+    "Code": "CS104",
+    "Name": "Database",
+    "CreditHours": 3,
+    "Prerequisites": []
+  }
+]

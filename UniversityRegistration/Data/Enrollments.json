@@ -1,0 +1,37 @@
+[
+  {
+    "Id": 1,
+    "StudentId": 1,
+    "SectionId": 1,
+    "EnrolledOn": "2026-12-25T01:14:28.0180337+02:00",
+    "GradeLetter": null
+  },
+  {
+    "Id": 2,
+    "StudentId": 2,
+    "SectionId": 1,
+    "EnrolledOn": "2026-12-25T01:47:47.4965049+02:00",
+    "GradeLetter": null
+  },
+  {
+    "Id": 3,
+    "StudentId": 1,
+    "SectionId": 2,
+    "EnrolledOn": "2026-12-25T13:25:31.3474861+02:00",
+    "GradeLetter": null
+  },
+  {
+    "Id": 5,
+    "StudentId": 3,
+    "SectionId": 2,
+    "EnrolledOn": "2026-12-25T13:32:05.9723242+02:00",
+    "GradeLetter": null
+  },
+  {
+    "Id": 6,
+    "StudentId": 3,
+    "SectionId": 1,
+    "EnrolledOn": "2026-12-25T15:12:44.2784408+02:00",
+    "GradeLetter": null
+  }
+]
