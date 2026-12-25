@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "StudentId": 6,
+    "SectionId": 1
+  },
+  {
+    "StudentId": 7,
+    "SectionId": 1
+  }
+]

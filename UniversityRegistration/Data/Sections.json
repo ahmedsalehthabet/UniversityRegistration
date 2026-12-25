@@ -4,14 +4,14 @@
     "Course": {
       "Id": 1,
       "Code": "CS101",
-      "Name": "Programming",
+      "Name": "Programming Fundamentals",
       "CreditHours": 3,
       "Prerequisites": []
     },
     "Instructor": {
       "Id": 1,
-      "Name": "Ahmed Ali2",
-      "Email": "ahmed@gmail.com"
+      "Name": "Ahmed Ibrahim",
+      "Email": "ahmed.ibrahim@gmail.com"
     },
     "Term": {
       "Id": 1,
@@ -19,24 +19,33 @@
       "StartDate": "2026-09-01T00:00:00",
       "EndDate": "2027-01-15T00:00:00"
     },
-    "Capacity": 30,
-    "Day": 0,
+    "Capacity": 5,
+    "Day": 1,
     "StartHour": "09:00:00",
-    "EndHour": "11:00:00"
+    "EndHour": "11:00:00",
+    "Percentage": 0
   },
   {
     "Id": 2,
     "Course": {
-      "Id": 1,
-      "Code": "CS101",
-      "Name": "Programming",
+      "Id": 2,
+      "Code": "CS102",
+      "Name": "Object Oriented Programming",
       "CreditHours": 3,
-      "Prerequisites": []
+      "Prerequisites": [
+        {
+          "Id": 1,
+          "Code": "CS101",
+          "Name": "Programming Fundamentals",
+          "CreditHours": 3,
+          "Prerequisites": []
+        }
+      ]
     },
     "Instructor": {
-      "Id": 1,
-      "Name": "Ahmed Ali2",
-      "Email": "ahmed@gmail.com"
+      "Id": 2,
+      "Name": "Mona Khaled",
+      "Email": "mona.khaled@gmail.com"
     },
     "Term": {
       "Id": 1,
@@ -44,9 +53,170 @@
       "StartDate": "2026-09-01T00:00:00",
       "EndDate": "2027-01-15T00:00:00"
     },
-    "Capacity": 25,
-    "Day": 1,
-    "StartHour": "11:00:00",
-    "EndHour": "13:00:00"
+    "Capacity": 5,
+    "Day": 2,
+    "StartHour": "10:00:00",
+    "EndHour": "12:00:00",
+    "Percentage": 0
+  },
+  {
+    "Id": 3,
+    "Course": {
+      "Id": 3,
+      "Code": "CS103",
+      "Name": "Data Structures",
+      "CreditHours": 3,
+      "Prerequisites": [
+        {
+          "Id": 2,
+          "Code": "CS102",
+          "Name": "Object Oriented Programming",
+          "CreditHours": 3,
+          "Prerequisites": [
+            {
+              "Id": 1,
+              "Code": "CS101",
+              "Name": "Programming Fundamentals",
+              "CreditHours": 3,
+              "Prerequisites": []
+            }
+          ]
+        }
+      ]
+    },
+    "Instructor": {
+      "Id": 3,
+      "Name": "Amr Mostafa",
+      "Email": "amr.mostafa@gmail.com"
+    },
+    "Term": {
+      "Id": 1,
+      "Name": "Fall 2026",
+      "StartDate": "2026-09-01T00:00:00",
+      "EndDate": "2027-01-15T00:00:00"
+    },
+    "Capacity": 5,
+    "Day": 3,
+    "StartHour": "12:00:00",
+    "EndHour": "14:00:00",
+    "Percentage": 0
+  },
+  {
+    "Id": 4,
+    "Course": {
+      "Id": 4,
+      "Code": "CS104",
+      "Name": "Database Systems",
+      "CreditHours": 3,
+      "Prerequisites": [
+        {
+          "Id": 1,
+          "Code": "CS101",
+          "Name": "Programming Fundamentals",
+          "CreditHours": 3,
+          "Prerequisites": []
+        }
+      ]
+    },
+    "Instructor": {
+      "Id": 1,
+      "Name": "Ahmed Ibrahim",
+      "Email": "ahmed.ibrahim@gmail.com"
+    },
+    "Term": {
+      "Id": 2,
+      "Name": "Spring 2027",
+      "StartDate": "2027-02-01T00:00:00",
+      "EndDate": "2027-06-15T00:00:00"
+    },
+    "Capacity": 5,
+    "Day": 4,
+    "StartHour": "09:00:00",
+    "EndHour": "11:00:00",
+    "Percentage": 0
+  },
+  {
+    "Id": 5,
+    "Course": {
+      "Id": 5,
+      "Code": "CS105",
+      "Name": "Web Development",
+      "CreditHours": 3,
+      "Prerequisites": [
+        {
+          "Id": 1,
+          "Code": "CS101",
+          "Name": "Programming Fundamentals",
+          "CreditHours": 3,
+          "Prerequisites": []
+        }
+      ]
+    },
+    "Instructor": {
+      "Id": 2,
+      "Name": "Mona Khaled",
+      "Email": "mona.khaled@gmail.com"
+    },
+    "Term": {
+      "Id": 2,
+      "Name": "Spring 2027",
+      "StartDate": "2027-02-01T00:00:00",
+      "EndDate": "2027-06-15T00:00:00"
+    },
+    "Capacity": 5,
+    "Day": 6,
+    "StartHour": "10:00:00",
+    "EndHour": "12:00:00",
+    "Percentage": 0
+  },
+  {
+    "Id": 6,
+    "Course": {
+      "Id": 6,
+      "Code": "CS106",
+      "Name": "Algorithms",
+      "CreditHours": 3,
+      "Prerequisites": [
+        {
+          "Id": 3,
+          "Code": "CS103",
+          "Name": "Data Structures",
+          "CreditHours": 3,
+          "Prerequisites": [
+            {
+              "Id": 2,
+              "Code": "CS102",
+              "Name": "Object Oriented Programming",
+              "CreditHours": 3,
+              "Prerequisites": [
+                {
+                  "Id": 1,
+                  "Code": "CS101",
+                  "Name": "Programming Fundamentals",
+                  "CreditHours": 3,
+                  "Prerequisites": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Instructor": {
+      "Id": 3,
+      "Name": "Amr Mostafa",
+      "Email": "amr.mostafa@gmail.com"
+    },
+    "Term": {
+      "Id": 2,
+      "Name": "Spring 2027",
+      "StartDate": "2027-02-01T00:00:00",
+      "EndDate": "2027-06-15T00:00:00"
+    },
+    "Capacity": 5,
+    "Day": 0,
+    "StartHour": "12:00:00",
+    "EndHour": "14:00:00",
+    "Percentage": 0
   }
 ]

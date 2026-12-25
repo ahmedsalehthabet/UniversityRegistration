@@ -3,8 +3,24 @@
     "MaximumCreditHours": 12,
     "CompletedCourses": [],
     "CompletedCoursesCount": 0,
-    "Id": 2,
-    "Name": "Mona Ahmed",
-    "Email": "mona@gmail.com"
+    "Id": 6,
+    "Name": "Mariam Samir",
+    "Email": "mariam@gmail.com"
+  },
+  {
+    "MaximumCreditHours": 12,
+    "CompletedCourses": [],
+    "CompletedCoursesCount": 0,
+    "Id": 7,
+    "Name": "Mahmoud Tarek",
+    "Email": "mahmoud@gmail.com"
+  },
+  {
+    "MaximumCreditHours": 12,
+    "CompletedCourses": [],
+    "CompletedCoursesCount": 0,
+    "Id": 8,
+    "Name": "Salma Hany",
+    "Email": "salma@gmail.com"
   }
 ]

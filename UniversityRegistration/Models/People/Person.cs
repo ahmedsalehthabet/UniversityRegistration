@@ -74,6 +74,11 @@ namespace UniversityRegistration.Models.People
             return Regex.IsMatch(Email, pattern);
         }
 
+        public static bool ValidateEmail(string email)
+        {
+            return IsValidEmail(email);
+        }
+
         // Abstract Method
         public abstract string GetRole();
 
