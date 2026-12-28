@@ -11,7 +11,7 @@ namespace UniversityRegistration.Grading
         public void AddGrade(Grade grade)
         {
             totalPoints = totalPoints + grade.GetPoints();
-            totalPoints = totalPoints + 1;
+            totalGrades = totalGrades + 1;
         }
 
         public double CalculateGPA()
