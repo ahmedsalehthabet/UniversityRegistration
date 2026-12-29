@@ -1,10 +1,13 @@
-﻿using UniversityRegistration.Models.People;
+﻿
+using System;
+using UniversityRegistration.DTOs;
+using UniversityRegistration.Exceptions;
 using UniversityRegistration.Models.Academics;
+using UniversityRegistration.Models.People;
 using UniversityRegistration.Persistence;
 using UniversityRegistration.Registration;
-using UniversityRegistration.Utilities;
-using UniversityRegistration.DTOs;
 using UniversityRegistration.UI;
+using UniversityRegistration.Utilities;
 
 namespace UniversityRegistration
 {
@@ -12,110 +15,188 @@ namespace UniversityRegistration
     {
         static void Main(string[] args)
         {
+            JsonDataStore store = new JsonDataStore();
+
+            // ================= Load Data =================
+
+            UndergraduateStudent[] undergraduateStudents;
+
             try
             {
-                JsonDataStore dataStore = new JsonDataStore();
-
-                // Load data
-                UndergraduateStudent[] undergraduateStudents =
-                    (UndergraduateStudent[])dataStore.Load(
+                undergraduateStudents =
+                    (UndergraduateStudent[])store.Load(
                         "UndergraduateStudents.json",
-                        typeof(UndergraduateStudent[])
-                    )!;
-
-                GraduateStudent[] graduateStudents =
-                    (GraduateStudent[])dataStore.Load(
-                        "GraduateStudents.json",
-                        typeof(GraduateStudent[])
-                    )!;
-
-                Instructor[] instructors =
-                    (Instructor[])dataStore.Load(
-                        "Instructors.json",
-                        typeof(Instructor[])
-                    )!;
-
-                Course[] courses =
-                    (Course[])dataStore.Load(
-                        "Courses.json",
-                        typeof(Course[])
-                    )!;
-
-                Term[] terms =
-                    (Term[])dataStore.Load(
-                        "Terms.json",
-                        typeof(Term[])
-                    )!;
-
-                Section[] sections =
-                    (Section[])dataStore.Load(
-                        "Sections.json",
-                        typeof(Section[])
-                    )!;
-
-                EnrollmentDto[] enrollmentDtos =
-                    (EnrollmentDto[])dataStore.Load(
-                        "Enrollments.json",
-                        typeof(EnrollmentDto[])
-                    )!;
-
-                WaitlistDto[] waitlistDtos =
-                    (WaitlistDto[])dataStore.Load(
-                        "Waitlist.json",
-                        typeof(WaitlistDto[])
-                    )!;
-
-                // Initialize IDs
-                IdGenerator.InitializeStudentIds(
-                    undergraduateStudents,
-                    graduateStudents
-                );
-
-                IdGenerator.InitializeInstructorIds(instructors);
-                IdGenerator.InitializeCourseIds(courses);
-                IdGenerator.InitializeTermIds(terms);
-                IdGenerator.InitializeSectionIds(sections);
-
-                // Create registration service
-                RegistrationService registrationService =
-                    new RegistrationService();
-
-                // Restore saved data
-                registrationService.RestoreEnrollments(
-                    enrollmentDtos,
-                    undergraduateStudents,
-                    graduateStudents,
-                    sections
-                );
-
-                registrationService.RestoreWaitlist(
-                    waitlistDtos,
-                    undergraduateStudents,
-                    graduateStudents,
-                    sections
-                );
-
-                // Run menu
-                Menu menu = new Menu(
-                    undergraduateStudents,
-                    graduateStudents,
-                    instructors,
-                    courses,
-                    terms,
-                    sections,
-                    registrationService,
-                    dataStore
-                );
-
-                menu.Run();
+                        typeof(UndergraduateStudent[]));
             }
-            catch (Exception ex)
+            catch (FileExistException)
             {
-                Console.WriteLine("An error occurred while starting the application:");
-                Console.WriteLine(ex.Message);
-                Console.WriteLine("\nPress any key to close...");
-                Console.ReadKey();
+                undergraduateStudents = new UndergraduateStudent[0];
             }
+
+
+            GraduateStudent[] graduateStudents;
+
+            try
+            {
+                graduateStudents =
+                    (GraduateStudent[])store.Load(
+                        "GraduateStudents.json",
+                        typeof(GraduateStudent[]));
+            }
+            catch (FileExistException)
+            {
+                graduateStudents = new GraduateStudent[0];
+            }
+
+
+            Instructor[] instructors;
+
+            try
+            {
+                instructors =
+                    (Instructor[])store.Load(
+                        "Instructors.json",
+                        typeof(Instructor[]));
+            }
+            catch (FileExistException)
+            {
+                instructors = new Instructor[0];
+            }
+
+
+            Course[] courses;
+
+            try
+            {
+                courses =
+                    (Course[])store.Load(
+                        "Courses.json",
+                        typeof(Course[]));
+            }
+            catch (FileExistException)
+            {
+                courses = new Course[0];
+            }
+
+
+            Term[] terms;
+
+            try
+            {
+                terms =
+                    (Term[])store.Load(
+                        "Terms.json",
+                        typeof(Term[]));
+            }
+            catch (FileExistException)
+            {
+                terms = new Term[0];
+            }
+
+
+            Section[] sections;
+
+            try
+            {
+                sections =
+                    (Section[])store.Load(
+                        "Sections.json",
+                        typeof(Section[]));
+            }
+            catch (FileExistException)
+            {
+                sections = new Section[0];
+            }
+
+
+            // ================= Initialize IDs =================
+
+            IdGenerator.InitializeStudentIds(
+                undergraduateStudents,
+                graduateStudents);
+
+            IdGenerator.InitializeInstructorIds(instructors);
+            IdGenerator.InitializeCourseIds(courses);
+            IdGenerator.InitializeTermIds(terms);
+            IdGenerator.InitializeSectionIds(sections);
+
+
+            // ================= Registration Service =================
+
+            RegistrationService registrationService =
+                new RegistrationService();
+
+
+            // ================= Load Enrollments =================
+
+            EnrollmentDto[] enrollmentDtos;
+
+            try
+            {
+                enrollmentDtos =
+                    (EnrollmentDto[])store.Load(
+                        "Enrollments.json",
+                        typeof(EnrollmentDto[]));
+            }
+            catch (FileExistException)
+            {
+                enrollmentDtos = new EnrollmentDto[0];
+            }
+
+            registrationService.RestoreEnrollments(
+                enrollmentDtos,
+                undergraduateStudents,
+                graduateStudents,
+                sections);
+
+
+            // ================= Load Waitlist =================
+
+            WaitlistDto[] waitlistDtos;
+
+            try
+            {
+                waitlistDtos =
+                    (WaitlistDto[])store.Load(
+                        "Waitlist.json",
+                        typeof(WaitlistDto[]));
+            }
+            catch (FileExistException)
+            {
+                waitlistDtos = new WaitlistDto[0];
+            }
+
+            registrationService.RestoreWaitlist(
+                waitlistDtos,
+                undergraduateStudents,
+                graduateStudents,
+                sections);
+
+
+            // ================= Start Menu =================
+
+            Menu menu = new Menu(
+                undergraduateStudents,
+                graduateStudents,
+                instructors,
+                courses,
+                terms,
+                sections,
+                registrationService,
+                store);
+
+            menu.Run();
+
+
+            // ================= Exit =================
+
+            Console.Clear();
+
+            Console.WriteLine("========================================");
+            Console.WriteLine("       UNIVERSITY REGISTRATION SYSTEM");
+            Console.WriteLine("========================================");
+            Console.WriteLine("Data saved successfully!");
+            Console.WriteLine("Goodbye!");
         }
     }
 }

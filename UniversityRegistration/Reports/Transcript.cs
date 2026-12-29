@@ -9,32 +9,39 @@ namespace UniversityRegistration.Reports
 {
     internal class Transcript
     {
-        public void PrintTranscript(Student student, RegistrationService registrationService)//نجيب بيانات الطالب وتسجيلات الطالب والدرجات الخاصة بها
+        public string
+
+             GetTranscript(Student student, RegistrationService registrationService)
+
         {
-            Console.WriteLine("Student Transcript");
-            Console.WriteLine(".......................");
-            Console.WriteLine("Student Name: "+student .Name);
-            Console.WriteLine("Completed Courses: "+student.CompletedCoursesCount );
-            for (int i = 0; i< registrationService.EnrollmentCount;i++)//يمر على كل التسجيلات 
+            String result = "Student Transcript\n";
+            result += "Student Name: " + student.Name + "\n";
+            result += "Completed Courses: " + student.CompletedCoursesCount + " \n";
+
+
+            for (int i = 0; i < registrationService.EnrollmentCount; i++)//يمر على كل التسجيلات 
             {
                 Enrollment Enrollment = registrationService.GetEnrollment(i);//ويتاكد ان التسجيل يخص الطالب المطلوب
-                if ( Enrollment.Student.Id == student.Id)
+                if (Enrollment.Student.Id == student.Id)
                 {
-                    string CourseName = Enrollment.Section.Course.Name;
-                    Console.WriteLine("Course: " + CourseName);//هيطبع اسم الكورس
-                   if(Enrollment.Grade != null)//لو الطالب متسجل وعنده درجة
+                    result += "Course: " + Enrollment.Section.Course.Name + "\n";
+
+
+                    if (Enrollment.Grade != null)//لو الطالب متسجل وعنده درجة
                     {
-                        Console.WriteLine("Grade: " + Enrollment.Grade.GradeLetter);
+                        result += "Grade: " + Enrollment.Grade.GradeLetter + "\n";
                     }
-                   else
-                        Console.WriteLine("Grade:In Progress" );
+                    else
+                        result += "Grade:In Progress";
 
 
                 }
             }
-           
+            return result;
+
         }
-
     }
-
 }
+    
+
+
