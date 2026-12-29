@@ -371,9 +371,7 @@ namespace UniversityRegistration.UI
                 return;
             }
 
-            double gpa = _gpaCalculator.CalculateCumulativeGPA(
-                student,
-                _registrationService);
+            double gpa = _gpaCalculator.CalculateGPA(student,_registrationService);
 
             Console.WriteLine("\nStudent: " + student.Name);
             Console.WriteLine("Cumulative GPA: " + gpa.ToString("F2"));
@@ -1542,7 +1540,7 @@ namespace UniversityRegistration.UI
             if (!hasGrade)
                 return;
 
-            double gpa = _gpaCalculator.CalculateCumulativeGPA(
+            double gpa = _gpaCalculator.CalculateGPA(
                 student,
                 _registrationService);
 

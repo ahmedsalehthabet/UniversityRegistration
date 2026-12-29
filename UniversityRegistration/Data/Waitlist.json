@@ -6,5 +6,9 @@
   {
     "StudentId": 7,
     "SectionId": 1
+  },
+  {
+    "StudentId": 8,
+    "SectionId": 1
   }
 ]

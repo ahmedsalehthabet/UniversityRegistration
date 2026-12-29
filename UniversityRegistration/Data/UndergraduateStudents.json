@@ -46,5 +46,21 @@
     "Id": 9,
     "Name": "Nora",
     "Email": "nora@gmail.com"
+  },
+  {
+    "MaximumCreditHours": 18,
+    "CompletedCourses": [],
+    "CompletedCoursesCount": 0,
+    "Id": 10,
+    "Name": "Ahmed Saleh Thabet",
+    "Email": "ahmed@gmail.com"
+  },
+  {
+    "MaximumCreditHours": 18,
+    "CompletedCourses": [],
+    "CompletedCoursesCount": 0,
+    "Id": 12,
+    "Name": "ahmed saleh",
+    "Email": "student@gmail.com"
   }
 ]
