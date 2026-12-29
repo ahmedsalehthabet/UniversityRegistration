@@ -45,7 +45,7 @@ namespace UniversityRegistration.Grading
                         enrollment.Section.Course.CreditHours;
 
                     totalWeightedPoints +=
-                        enrollment.Grade.GetPoints() * creditHours;
+                        enrollment.Grade!.GetPoints() * creditHours;
 
                     totalCreditHours += creditHours;
                 }
@@ -57,12 +57,6 @@ namespace UniversityRegistration.Grading
             return totalWeightedPoints / totalCreditHours;
         }
 
-        // Calculate Cumulative GPA
-        public double CalculateCumulativeGPA(
-            Student student,
-            RegistrationService registrationService)
-        {
-            return CalculateGPA(student, registrationService);
-        }
+        
     }
 }
